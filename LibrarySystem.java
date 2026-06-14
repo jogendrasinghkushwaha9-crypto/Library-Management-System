@@ -12,8 +12,8 @@ public class LibrarySystem{
             System.out.println("1 Insert new book....");
             System.out.println("2 Display Details of Book....");
             System.out.println("3 Search the book is available....");
-            System.out.println("4 Check the issued book....");
-            System.out.println("5 check the unissued book....");
+            System.out.println("4 Check the status of book....");
+            System.out.println("5 you want book ?");
             System.out.println("6 Exit....\n");
             System.out.println("What you want : ");
             int n=sc.nextInt();
@@ -34,25 +34,45 @@ public class LibrarySystem{
                 case 3:
                     System.out.println("Enter Book Id :");
                     int id=sc.nextInt();
-                    rs=st.executeQuery("select * from book where id="+id);
-                    while(rs.next())
+                    rs=st.executeQuery("select * from book where bookid="+id);
+                    if(rs.next())
                     {
                         System.out.println(rs.getInt(1)+" "+rs.getString(2)+" "+rs.getString(3));
                     }
+                    else{
+                        System.out.println("book is not available !");
+                    }
                     break;
                 case 4:
-                    rs=st.executeQuery("select * from book where issued='true'");
-                    while(rs.next())
+                    sc.nextLine();
+                    System.out.println("Enter Book Name :");
+                    String issid=sc.nextLine();
+                    rs=st.executeQuery("select * from book where issued='true' and bookname='"+issid+"'");
+                    if(rs.next())
                     {
-                        System.out.println(rs.getInt(1)+" "+rs.getString(2)+" "+rs.getString(3));
-                    }     
+                        System.out.println("book is issued");  
+                    }
+                    else{
+                        System.out.println("book is not issued");
+                    }
                     break;
                 case 5:
-                    rs=st.executeQuery("select * from book where issued='false'");
-                    while(rs.next())
+                    sc.nextLine();
+                    System.out.println("which book you want enter name of book:");
+                    String ch=sc.nextLine();
+                    System.out.println("your Name :");
+                    String name=sc.nextLine();
+                    System.out.println("your phone number :");
+                    String no=sc.nextLine();
+                    rs=st.executeQuery("select * from book where issued='false' and bookname='"+ch+"'");
+                    if(rs.next())
                     {
-                        System.out.println(rs.getInt(1)+" "+rs.getString(2)+" "+rs.getString(3));
-                    }  
+                        int jk=st.executeUpdate("update book set issued='true',cname='"+name+"',number='"+no+"' where bookname='"+ch+"'");
+                        System.out.println("Book issued successfully");
+                    }
+                    else{
+                        System.out.println("book is issued");
+                    }
                     break;
                 case 6:
                     System.exit(0);
